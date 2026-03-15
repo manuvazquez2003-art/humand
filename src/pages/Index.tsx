@@ -1,12 +1,37 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import AnnouncementBar from "@/components/landing/AnnouncementBar";
+import Header from "@/components/landing/Header";
+import HeroSection from "@/components/landing/HeroSection";
+import SocialProof from "@/components/landing/SocialProof";
+import ValueProposition from "@/components/landing/ValueProposition";
+import BenefitsSection from "@/components/landing/BenefitsSection";
+import ModulesSection from "@/components/landing/ModulesSection";
+import AISection from "@/components/landing/AISection";
+import SolutionsSection from "@/components/landing/SolutionsSection";
+import OutcomesSection from "@/components/landing/OutcomesSection";
+import TestimonialsSection from "@/components/landing/TestimonialsSection";
+import DifferentiatorsSection from "@/components/landing/DifferentiatorsSection";
+import CTASection from "@/components/landing/CTASection";
+import Footer from "@/components/landing/Footer";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background antialiased selection:bg-brand-blue selection:text-primary-foreground">
+      <AnnouncementBar />
+      <Header />
+      <main>
+        <HeroSection />
+        <SocialProof />
+        <ValueProposition />
+        <BenefitsSection />
+        <ModulesSection />
+        <AISection />
+        <SolutionsSection />
+        <OutcomesSection />
+        <TestimonialsSection />
+        <DifferentiatorsSection />
+        <CTASection />
+      </main>
+      <Footer />
     </div>
   );
 };
