@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import heroTeam from "@/assets/hero-team.jpg";
-import distributedTeams from "@/assets/distributed-teams.jpg";
+import productPostLaptop from "@/assets/product-post-laptop.png";
+import productPostHandshake from "@/assets/product-post-handshake.png";
 
 const easing = [0.2, 0, 0, 1] as const;
 
@@ -10,15 +10,15 @@ const benefits = [
     tag: "Comunicación",
     title: "Un canal directo con cada persona de tu organización",
     description: "Feed social corporativo, noticias, encuestas y contenido segmentado. Comunicación que llega, engancha y conecta — desde el CEO hasta la primera línea.",
-    image: heroTeam,
-    alt: "Team collaborating in modern office",
+    image: productPostLaptop,
+    alt: "Social feed post with engagement",
   },
   {
     tag: "Acceso universal",
     title: "Donde están tus equipos, está Humand",
     description: "Diseñado mobile-first para las organizaciones con personal distribuido. Salud, retail, logística, industria — cada persona conectada desde su teléfono.",
-    image: distributedTeams,
-    alt: "Frontline workers using Humand on mobile devices",
+    image: productPostHandshake,
+    alt: "Handshake post showing team connection",
   },
 ];
 
@@ -43,7 +43,7 @@ const BenefitsSection = () => (
             <h3 className="text-2xl sm:text-4xl font-bold text-foreground">
               {benefit.title}
             </h3>
-            <p className="text-foreground/50 leading-relaxed">
+            <p className="text-soft-blue/70 leading-relaxed">
               {benefit.description}
             </p>
             <motion.a
@@ -57,14 +57,18 @@ const BenefitsSection = () => (
           </div>
 
           <div className={`${i % 2 === 1 ? "lg:order-1" : ""}`}>
-            <div className="rounded-3xl overflow-hidden ring-subtle shadow-card">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3 }}
+              className="rounded-3xl overflow-hidden ring-subtle shadow-card bg-card p-4"
+            >
               <img
                 src={benefit.image}
                 alt={benefit.alt}
-                className="w-full h-72 sm:h-96 object-cover"
+                className="w-full h-auto rounded-2xl"
                 loading="lazy"
               />
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       ))}

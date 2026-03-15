@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { UserCog, Megaphone, Building2, Network } from "lucide-react";
+import productNps from "@/assets/product-nps.png";
+import productReview from "@/assets/product-review.png";
+import productPostHandshake from "@/assets/product-post-handshake.png";
+import productPalmera from "@/assets/product-palmera.png";
 
 const easing = [0.2, 0, 0, 1] as const;
 
@@ -11,6 +15,8 @@ const personas = [
     title: "Líderes de RR.HH.",
     description: "Centralizá la gestión de personas, digitalizá procesos y obtené insights accionables sobre tu equipo — todo desde una plataforma unificada.",
     benefits: ["Gestión integral de procesos", "Analytics de personas", "Automatización operativa"],
+    image: productNps,
+    imageAlt: "NPS and analytics dashboard",
   },
   {
     id: "comms",
@@ -18,6 +24,8 @@ const personas = [
     title: "Comunicación Interna",
     description: "Llegá a cada persona de la organización con contenido relevante y segmentado. Medí el impacto real de tus comunicaciones.",
     benefits: ["Segmentación avanzada", "Métricas de engagement", "Contenido multimedia"],
+    image: productPostHandshake,
+    imageAlt: "Social post with engagement",
   },
   {
     id: "directors",
@@ -25,6 +33,8 @@ const personas = [
     title: "Directores y C-Level",
     description: "Visibilidad completa de la salud organizacional. Cultura, clima, adopción y desempeño en un solo dashboard ejecutivo.",
     benefits: ["Dashboard ejecutivo", "Indicadores culturales", "ROI medible"],
+    image: productReview,
+    imageAlt: "Executive review dashboard",
   },
   {
     id: "distributed",
@@ -32,6 +42,8 @@ const personas = [
     title: "Equipos distribuidos",
     description: "Conectá oficinas, plantas, retail y campo en una experiencia mobile-first sin barreras tecnológicas.",
     benefits: ["Mobile-first", "Sin requerimientos técnicos", "Acceso universal"],
+    image: productPalmera,
+    imageAlt: "Mobile-first experience",
   },
 ];
 
@@ -67,7 +79,7 @@ const SolutionsSection = () => {
                 className={`flex items-center gap-3 px-5 py-4 rounded-2xl text-left text-sm font-medium transition-all duration-300 whitespace-nowrap ${
                   active === p.id
                     ? "bg-primary text-primary-foreground"
-                    : "bg-background ring-subtle text-foreground/60 hover:text-foreground"
+                    : "bg-background ring-subtle text-soft-blue hover:text-foreground"
                 }`}
               >
                 <p.icon className="w-5 h-5 flex-shrink-0" />
@@ -86,24 +98,42 @@ const SolutionsSection = () => {
               transition={{ duration: 0.4, ease: easing }}
               className="p-8 sm:p-12 rounded-3xl bg-background ring-subtle"
             >
-              <div className="max-w-lg">
-                <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6">
-                  <current.icon className="w-6 h-6 text-brand-blue" />
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6">
+                    <current.icon className="w-6 h-6 text-brand-blue" />
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+                    {current.title}
+                  </h3>
+                  <p className="text-soft-blue/70 leading-relaxed mb-8">
+                    {current.description}
+                  </p>
+                  <div className="space-y-3">
+                    {current.benefits.map((b) => (
+                      <div key={b} className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
+                        <span className="text-sm text-brand-blue/70">{b}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                  {current.title}
-                </h3>
-                <p className="text-foreground/50 leading-relaxed mb-8">
-                  {current.description}
-                </p>
-                <div className="space-y-3">
-                  {current.benefits.map((b) => (
-                    <div key={b} className="flex items-center gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
-                      <span className="text-sm text-foreground/70">{b}</span>
-                    </div>
-                  ))}
-                </div>
+
+                {/* Right side visual */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.15, ease: easing }}
+                  className="flex items-center justify-center"
+                >
+                  <div className="w-full max-w-xs rounded-2xl overflow-hidden shadow-card ring-subtle">
+                    <img
+                      src={current.image}
+                      alt={current.imageAlt}
+                      className="w-full h-auto"
+                    />
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
           </AnimatePresence>
