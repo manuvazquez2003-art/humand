@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
 
+import logo from '../../assets/Logotipo_Humand_azul.png';
+
 const navLinks = [
   { label: "Producto", href: "#modules" },
   { label: "Soluciones", href: "#solutions" },
@@ -34,8 +36,8 @@ const Header = () => {
             : "bg-card/60 backdrop-blur-md"
         }`}
       >
-        <a href="#" className="text-xl font-bold text-foreground tracking-tighter">
-          Humand
+        <a href="#">
+          <img src={logo} alt="Humand Logo" className="h-5 w-auto" />
         </a>
 
         <div className="hidden md:flex items-center gap-8">

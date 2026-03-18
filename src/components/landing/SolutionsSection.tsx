@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { UserCog, Megaphone, Building2, Network } from "lucide-react";
+import hrImage from "@/assets/1534.jpg";
 
 const easing = [0.2, 0, 0, 1] as const;
 
@@ -86,25 +87,57 @@ const SolutionsSection = () => {
               transition={{ duration: 0.4, ease: easing }}
               className="p-8 sm:p-12 rounded-3xl bg-background ring-subtle"
             >
-              <div className="max-w-lg">
-                <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6">
-                  <current.icon className="w-6 h-6 text-brand-blue" />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                  {current.title}
-                </h3>
-                <p className="text-foreground/50 leading-relaxed mb-8">
-                  {current.description}
-                </p>
-                <div className="space-y-3">
-                  {current.benefits.map((b) => (
-                    <div key={b} className="flex items-center gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
-                      <span className="text-sm text-foreground/70">{b}</span>
+              {current.id === "hr" ? (
+                <div className="grid lg:grid-cols-[1.1fr_1.4fr] gap-8 items-center">
+                  <div className="max-w-md">
+                    <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6">
+                      <current.icon className="w-6 h-6 text-brand-blue" />
                     </div>
-                  ))}
+                    <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+                      {current.title}
+                    </h3>
+                    <p className="text-foreground/50 leading-relaxed mb-8">
+                      {current.description}
+                    </p>
+                    <div className="space-y-3">
+                      {current.benefits.map((b) => (
+                        <div key={b} className="flex items-center gap-3">
+                          <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
+                          <span className="text-sm text-foreground/70">{b}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="hidden lg:flex justify-center">
+                    <img
+                      src={hrImage}
+                      alt="Líderes de RR.HH."
+                      className="w-full max-w-xl rounded-3xl shadow-elevated"
+                    />
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="max-w-lg">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 flex items-center justify-center mb-6">
+                    <current.icon className="w-6 h-6 text-brand-blue" />
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+                    {current.title}
+                  </h3>
+                  <p className="text-foreground/50 leading-relaxed mb-8">
+                    {current.description}
+                  </p>
+                  <div className="space-y-3">
+                    {current.benefits.map((b) => (
+                      <div key={b} className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
+                        <span className="text-sm text-foreground/70">{b}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

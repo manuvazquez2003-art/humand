@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ChevronRight, Play, Users, TrendingUp, MessageCircle } from "lucide-react";
 import heroMockup from "@/assets/hero-mockup.jpg";
+import groupImage from "@/assets/Group 1351 (1).png";
+import cardImage from "@/assets/Cards (1).png";
 
 const easing = [0.2, 0, 0, 1] as const;
 
@@ -48,15 +50,17 @@ const HeroSection = () => (
           transition={{ duration: 0.7, delay: 0.3, ease: easing }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8"
         >
-          <motion.a
-            href="#cta"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-elevated hover:shadow-hover transition-shadow duration-500"
-          >
-            Agendar una demo
-            <ChevronRight className="w-4 h-4" />
-          </motion.a>
+          <motion.div className="relative">
+            <motion.a
+              href="#cta"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-elevated hover:shadow-hover transition-shadow duration-500 relative z-10"
+            >
+              Agendar una demo
+              <ChevronRight className="w-4 h-4" />
+            </motion.a>
+            </motion.div>
           <motion.a
             href="#modules"
             whileHover={{ y: -2 }}
@@ -95,31 +99,20 @@ const HeroSection = () => (
 
         {/* Floating cards */}
         <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-4 lg:-left-12 top-1/4 p-4 sm:p-5 bg-card/95 backdrop-blur-xl rounded-2xl ring-subtle shadow-elevated hidden sm:flex items-center gap-3"
+          animate={{ y: [0, -25, 0, -25, 0], x: [0, 10, 0, -10, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -left-4 lg:-left-12 top-1/4 p-4 sm:p-5 bg-card/95 backdrop-blur-xl rounded-2xl ring-subtle shadow-elevated hidden sm:flex items-center justify-center"
+          style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)' }}
         >
-          <div className="w-10 h-10 rounded-xl bg-brand-blue/10 flex items-center justify-center">
-            <Users className="w-5 h-5 text-brand-blue" />
-          </div>
-          <div>
-            <p className="text-[10px] text-foreground/50 font-medium">Engagement</p>
-            <p className="text-lg font-bold text-foreground">+94.2%</p>
-          </div>
+          <img src={groupImage} alt="Engagement" className="w-32 h-32" />
         </motion.div>
 
         <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute -right-4 lg:-right-10 top-1/3 p-4 sm:p-5 bg-card/95 backdrop-blur-xl rounded-2xl ring-subtle shadow-elevated hidden sm:flex items-center gap-3"
+          animate={{ y: [0, -20, 0, -15, 0], x: [0, -12, 0, 12, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute -right-4 lg:-right-10 top-1/3 hidden sm:flex items-center justify-center"
         >
-          <div className="w-10 h-10 rounded-xl bg-soft-blue/15 flex items-center justify-center">
-            <TrendingUp className="w-5 h-5 text-soft-blue" />
-          </div>
-          <div>
-            <p className="text-[10px] text-foreground/50 font-medium">Adopción</p>
-            <p className="text-lg font-bold text-foreground">87%</p>
-          </div>
+          <img src={cardImage} alt="Adopción" className="w-24 h-24 bg-transparent" />
         </motion.div>
 
         <motion.div
